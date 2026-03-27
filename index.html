@@ -7,102 +7,114 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --blue: #3364FA; --blue-light: #EEF2FF; --dark: #0A0A0A; --gray: #6B7280; --border: #E5E7EB; --bg: #F0F4FF; }
+  :root { --blue: #3364FA; --dark: #0A0A0A; --gray: #6B7280; --border: #E5E7EB; --bg: #F0F4FF; }
 
   body { font-family: 'DM Sans', sans-serif; background: var(--bg); min-height: 100vh; padding: 32px 16px 60px; color: var(--dark); }
 
-  /* PAGE HEADER */
-  .page-header { max-width: 1000px; margin: 0 auto 28px; }
-  .logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  /* PAGE HEADER — centred */
+  .page-header { text-align: center; max-width: 1000px; margin: 0 auto 28px; }
+  .logo-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
   .logo-row img.gb-logo { height: 28px; object-fit: contain; }
   .logo-row img.meta-logo { height: 18px; object-fit: contain; }
-  .logo-sep { font-size: 16px; color: #ccc; }
-  .page-header h1 { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--dark); margin-bottom: 4px; line-height: 1.3; }
-  .page-header p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+  .logo-sep { font-size: 16px; color: #bbb; }
+  .page-header h1 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--dark); margin-bottom: 4px; }
+  .page-header p { font-size: 13px; color: var(--gray); }
 
-  /* LAYOUT — equal columns */
-  .layout { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  /* MAIN GRID */
+  .main-wrap { max-width: 1000px; margin: 0 auto; }
+
+  /* TOP ROW: form + id card */
+  .top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; margin-bottom: 0; }
 
   /* FORM */
-  .form-card { background: #fff; border-radius: 14px; padding: 24px; border: 1px solid var(--border); }
-  .form-card h2 { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-  .field { margin-bottom: 14px; }
-  label { display: block; font-size: 11px; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px; }
-  input, select { width: 100%; height: 40px; border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--dark); background: #fff; outline: none; transition: border-color 0.2s; }
+  .form-card { background: #fff; border-radius: 14px; padding: 22px; border: 1px solid var(--border); display: flex; flex-direction: column; }
+  .form-card h2 { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+  .field { display: flex; flex-direction: column; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 10px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+  input, select { width: 100%; height: 38px; border: 1px solid var(--border); border-radius: 7px; padding: 0 11px; font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--dark); background: #fff; outline: none; transition: border-color 0.2s; }
   input:focus, select:focus { border-color: var(--blue); }
-  .submit-btn { width: 100%; height: 46px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 6px; transition: opacity 0.2s; }
+  .form-footer { margin-top: 14px; }
+  .submit-btn { width: 100%; height: 44px; background: var(--blue); color: #fff; border: none; border-radius: 9px; font-size: 14px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: opacity 0.2s; }
   .submit-btn:hover { opacity: 0.9; }
   .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .status { margin-top: 10px; font-size: 13px; text-align: center; min-height: 18px; color: var(--blue); }
+  .status { margin-top: 8px; font-size: 12px; text-align: center; min-height: 16px; color: var(--blue); }
   .status.error { color: #E53E3E; }
   .status.success { color: #059669; font-weight: 600; }
 
-  /* RIGHT COLUMN */
-  .preview-wrap { position: sticky; top: 24px; }
-  .preview-label { font-size: 11px; font-weight: 500; color: var(--gray); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+  /* ID CARD WRAPPER with scissor marks */
+  .id-wrap { position: relative; }
+  .scissor-line {
+    position: absolute; top: -1px; left: -8px; right: -8px;
+    border-top: 1.5px dashed #b0b8cc;
+    display: flex; align-items: center;
+  }
+  .scissor-line::before {
+    content: '✂';
+    position: absolute; left: -2px; top: -10px;
+    font-size: 14px; color: #b0b8cc; background: var(--bg); padding: 0 4px;
+  }
+  .scissor-line-bottom {
+    position: absolute; bottom: -1px; left: -8px; right: -8px;
+    border-top: 1.5px dashed #b0b8cc;
+  }
+  .scissor-line-bottom::after {
+    content: '✂';
+    position: absolute; right: -2px; top: -10px;
+    font-size: 14px; color: #b0b8cc; background: var(--bg); padding: 0 4px;
+    transform: scaleX(-1);
+  }
 
   /* ID CARD */
-  .id-card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(51,100,250,0.08); }
-
-  /* Blue top — NO logos, just event name */
-  .id-card-top { background: var(--blue); padding: 18px 22px; text-align: center; }
-  .id-event-name { font-family: 'DM Serif Display', serif; font-size: 16px; color: #fff; line-height: 1.3; margin-bottom: 3px; }
-  .id-event-sub { font-size: 11px; color: rgba(255,255,255,0.75); letter-spacing: 0.4px; }
-
-  /* Card body */
-  .id-card-body { padding: 18px 22px; }
-  .id-name { font-family: 'DM Serif Display', serif; font-size: 19px; color: var(--dark); text-align: center; margin-bottom: 3px; }
-  .id-designation { font-size: 12px; color: var(--gray); text-align: center; margin-bottom: 14px; }
-  .id-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 14px; }
-  .id-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-bottom: 0; }
+  .id-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(51,100,250,0.08); }
+  .id-card-top { background: var(--blue); padding: 16px 20px; text-align: center; }
+  .id-event-name { font-family: 'DM Serif Display', serif; font-size: 16px; color: #fff; margin-bottom: 2px; }
+  .id-event-sub { font-size: 10px; color: rgba(255,255,255,0.75); letter-spacing: 0.4px; }
+  .id-card-body { padding: 16px 20px; }
+  .id-name { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--dark); text-align: center; margin-bottom: 2px; }
+  .id-designation { font-size: 11px; color: var(--gray); text-align: center; margin-bottom: 12px; }
+  .id-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 12px; }
+  .id-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
   .id-field-full { grid-column: 1 / -1; }
-  .id-field-label { font-size: 9px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
-  .id-field-value { font-size: 12px; color: var(--dark); font-weight: 500; word-break: break-all; line-height: 1.4; }
-
-  /* Black bottom bar — venue left, pass no centre, logos right */
-  .id-card-bottom {
-    background: var(--dark);
-    padding: 12px 20px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 12px;
-  }
-  .id-venue { font-size: 10px; color: rgba(255,255,255,0.6); line-height: 1.6; }
-  .id-venue strong { color: rgba(255,255,255,0.9); display: block; font-size: 11px; }
+  .id-field-label { font-size: 9px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 1px; }
+  .id-field-value { font-size: 11px; color: var(--dark); font-weight: 500; word-break: break-all; line-height: 1.4; }
+  .id-card-bottom { background: var(--dark); padding: 11px 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+  .id-venue { font-size: 9px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+  .id-venue strong { color: rgba(255,255,255,0.85); display: block; font-size: 10px; }
   .id-passno-center { text-align: center; }
-  .id-passno-center .pn-label { font-size: 9px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; font-family: monospace; }
-  .id-passno-center .pn-val { font-size: 13px; font-weight: 700; color: #fff; font-family: monospace; letter-spacing: 1px; }
-  .id-logo-cluster { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+  .pn-label { font-size: 8px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; font-family: monospace; }
+  .pn-val { font-size: 12px; font-weight: 700; color: #fff; font-family: monospace; letter-spacing: 1px; }
+  .id-logo-cluster { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
   .id-logo-cluster img { object-fit: contain; filter: brightness(0) invert(1); }
-  .id-logo-cluster img.gb { height: 16px; }
-  .id-logo-cluster img.meta { height: 11px; }
-  .id-logo-sep { color: rgba(255,255,255,0.3); font-size: 12px; }
-
-  /* Website strip */
-  .id-website { text-align: center; padding: 8px 20px; font-size: 10px; color: var(--gray); border-top: 1px solid var(--border); }
+  .id-logo-cluster img.gb { height: 14px; }
+  .id-logo-cluster img.meta { height: 10px; }
+  .id-logo-sep { color: rgba(255,255,255,0.3); font-size: 11px; }
+  .id-website { text-align: center; padding: 7px 18px; font-size: 9px; color: var(--gray); border-top: 1px solid var(--border); }
   .id-website a { color: var(--blue); text-decoration: none; }
 
-  /* SCHEDULE */
-  .schedule-card { background: #fff; border-radius: 14px; border: 1px solid var(--border); margin-top: 14px; overflow: hidden; }
-  .schedule-header { background: var(--dark); padding: 10px 18px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; }
-  .schedule-row { display: flex; padding: 9px 18px; border-bottom: 1px solid #F3F4F6; align-items: baseline; gap: 12px; }
-  .schedule-row:last-child { border-bottom: none; }
-  .s-time { font-size: 11px; font-weight: 700; color: var(--blue); min-width: 68px; flex-shrink: 0; }
+  /* FULL WIDTH SCHEDULE */
+  .schedule-card { background: #fff; border-radius: 14px; border: 1px solid var(--border); margin-top: 24px; overflow: hidden; }
+  .schedule-header { background: var(--dark); padding: 11px 20px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+  .schedule-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .schedule-row { display: flex; padding: 10px 18px; border-bottom: 1px solid #F3F4F6; border-right: 1px solid #F3F4F6; align-items: baseline; gap: 10px; }
+  .schedule-row:nth-child(3n) { border-right: none; }
+  .schedule-row:nth-last-child(-n+3) { border-bottom: none; }
+  .s-time { font-size: 11px; font-weight: 700; color: var(--blue); min-width: 62px; flex-shrink: 0; }
   .s-label { font-size: 12px; color: #374151; line-height: 1.4; }
 
   /* MOBILE */
-  @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; }
-    .preview-wrap { position: static; }
-  }
-  @media (max-width: 480px) {
-    body { padding: 16px 10px 40px; }
-    .page-header h1 { font-size: 20px; }
-    .form-card { padding: 18px 14px; }
+  @media (max-width: 760px) {
+    .top-row { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: 1; }
+    .schedule-grid { grid-template-columns: 1fr; }
+    .schedule-row { border-right: none; }
+    .schedule-row:nth-last-child(-n+3) { border-bottom: 1px solid #F3F4F6; }
+    .schedule-row:last-child { border-bottom: none; }
     .id-card-bottom { grid-template-columns: 1fr; gap: 8px; text-align: center; }
     .id-logo-cluster { justify-content: center; }
-    .id-passno-center { order: -1; }
+    .scissor-line, .scissor-line-bottom { display: none; }
   }
 </style>
 </head>
@@ -118,92 +130,96 @@
   <p>April 15, 2026 · Meta Office, Gurgaon · Register to receive your event pass</p>
 </div>
 
-<div class="layout">
+<div class="main-wrap">
 
-  <!-- FORM -->
-  <div class="form-card">
-    <h2>Your details</h2>
-    <div class="field"><label>Full name *</label><input type="text" id="f-name" placeholder="Rahul Sharma"></div>
-    <div class="field"><label>Designation *</label><input type="text" id="f-desig" placeholder="Founder & CEO"></div>
-    <div class="field"><label>Company name *</label><input type="text" id="f-company" placeholder="Acme Healthcare Pvt Ltd"></div>
-    <div class="field">
-      <label>Industry *</label>
-      <select id="f-industry">
-        <option value="">Select industry</option>
-        <option>Healthcare</option>
-        <option>Education</option>
-        <option>Real Estate</option>
-        <option>Travel &amp; Hospitality</option>
-        <option>Other</option>
-      </select>
+  <div class="top-row">
+
+    <!-- FORM: 2-col grid -->
+    <div class="form-card">
+      <h2>Your details</h2>
+      <div class="form-grid">
+        <div class="field"><label>Full name *</label><input type="text" id="f-name" placeholder="Rahul Sharma"></div>
+        <div class="field"><label>Designation *</label><input type="text" id="f-desig" placeholder="Founder & CEO"></div>
+        <div class="field"><label>Company name *</label><input type="text" id="f-company" placeholder="Acme Healthcare"></div>
+        <div class="field">
+          <label>Industry *</label>
+          <select id="f-industry">
+            <option value="">Select industry</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Real Estate</option>
+            <option>Travel &amp; Hospitality</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Email address *</label><input type="email" id="f-email" placeholder="rahul@acme.com"></div>
+        <div class="field"><label>WhatsApp number *</label><input type="tel" id="f-phone" placeholder="+91 98765 43210"></div>
+      </div>
+      <div class="form-footer">
+        <button class="submit-btn" id="submit-btn">Generate my pass &amp; register</button>
+        <div class="status" id="status"></div>
+      </div>
     </div>
-    <div class="field"><label>Email address *</label><input type="email" id="f-email" placeholder="rahul@acme.com"></div>
-    <div class="field"><label>WhatsApp number *</label><input type="tel" id="f-phone" placeholder="+91 98765 43210"></div>
-    <button class="submit-btn" id="submit-btn">Generate my pass &amp; register</button>
-    <div class="status" id="status"></div>
+
+    <!-- ID CARD with scissor marks -->
+    <div class="id-wrap">
+      <div class="scissor-line"></div>
+      <div class="id-card">
+        <div class="id-card-top">
+          <div class="id-event-name">AI and the Power of Now</div>
+          <div class="id-event-sub">April 15, 2026 · By invitation only</div>
+        </div>
+        <div class="id-card-body">
+          <div class="id-name" id="id-name">Your name</div>
+          <div class="id-designation" id="id-desig">Designation · Company</div>
+          <hr class="id-divider">
+          <div class="id-fields">
+            <div>
+              <div class="id-field-label">Industry</div>
+              <div class="id-field-value" id="id-industry">—</div>
+            </div>
+            <div>
+              <div class="id-field-label">Pass ID</div>
+              <div class="id-field-value" id="id-passid">—</div>
+            </div>
+            <div class="id-field-full">
+              <div class="id-field-label">Email</div>
+              <div class="id-field-value" id="id-email">—</div>
+            </div>
+            <div class="id-field-full">
+              <div class="id-field-label">WhatsApp</div>
+              <div class="id-field-value" id="id-phone">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="id-card-bottom">
+          <div class="id-venue">
+            <strong>Meta Office, Gurgaon</strong>
+            5th Floor, Two Horizon Center,<br>DLF Phase V, Golf Course Road,<br>Gurugram 122002
+          </div>
+          <div class="id-passno-center">
+            <div class="pn-label">Pass No.</div>
+            <div class="pn-val" id="id-no-val">——————</div>
+          </div>
+          <div class="id-logo-cluster">
+            <img src="https://gallabox.com/gallabox-logo.png" alt="Gallabox" class="gb">
+            <span class="id-logo-sep">×</span>
+            <img src="https://static.xx.fbcdn.net/rsrc.php/v4/ym/r/__J0RTJO3M_.png" alt="Meta" class="meta">
+          </div>
+        </div>
+        <div class="id-website">
+          <a href="https://gallabox.com">gallabox.com</a> &nbsp;·&nbsp; +91 78258 77730 &nbsp;·&nbsp; hello@gallabox.com
+        </div>
+      </div>
+      <div class="scissor-line-bottom"></div>
+    </div>
+
   </div>
 
-  <!-- RIGHT: ID CARD + SCHEDULE -->
-  <div class="preview-wrap">
-    <div class="preview-label">Your event pass — live preview</div>
-
-    <div class="id-card">
-      <!-- Blue top — event name only, no logos -->
-      <div class="id-card-top">
-        <div class="id-event-name">AI and the Power of Now</div>
-        <div class="id-event-sub">April 15, 2026 · By invitation only</div>
-      </div>
-
-      <!-- Body -->
-      <div class="id-card-body">
-        <div class="id-name" id="id-name">Your name</div>
-        <div class="id-designation" id="id-desig">Designation · Company</div>
-        <hr class="id-divider">
-        <div class="id-fields">
-          <div>
-            <div class="id-field-label">Industry</div>
-            <div class="id-field-value" id="id-industry">—</div>
-          </div>
-          <div>
-            <div class="id-field-label">Pass ID</div>
-            <div class="id-field-value" id="id-passid">—</div>
-          </div>
-          <div class="id-field-full">
-            <div class="id-field-label">Email</div>
-            <div class="id-field-value" id="id-email">—</div>
-          </div>
-          <div class="id-field-full">
-            <div class="id-field-label">WhatsApp</div>
-            <div class="id-field-value" id="id-phone">—</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Black bottom: venue | pass no (centre) | logos (right) -->
-      <div class="id-card-bottom">
-        <div class="id-venue">
-          <strong>Meta Office, Gurgaon</strong>
-          5th Floor, Two Horizon Center,<br>DLF Phase V, Golf Course Road,<br>Gurugram 122002
-        </div>
-        <div class="id-passno-center">
-          <div class="pn-label">Pass No.</div>
-          <div class="pn-val" id="id-no-val">——————</div>
-        </div>
-        <div class="id-logo-cluster">
-          <img src="https://gallabox.com/gallabox-logo.png" alt="Gallabox" class="gb">
-          <span class="id-logo-sep">×</span>
-          <img src="https://static.xx.fbcdn.net/rsrc.php/v4/ym/r/__J0RTJO3M_.png" alt="Meta" class="meta">
-        </div>
-      </div>
-
-      <div class="id-website">
-        <a href="https://gallabox.com">gallabox.com</a> &nbsp;·&nbsp; +91 78258 77730 &nbsp;·&nbsp; hello@gallabox.com
-      </div>
-    </div>
-
-    <!-- SCHEDULE -->
-    <div class="schedule-card">
-      <div class="schedule-header">April 15, 2026 · Schedule</div>
+  <!-- FULL WIDTH SCHEDULE -->
+  <div class="schedule-card">
+    <div class="schedule-header">April 15, 2026 · Event schedule</div>
+    <div class="schedule-grid">
       <div class="schedule-row"><span class="s-time">9:30 AM</span><span class="s-label">Registration &amp; welcome networking</span></div>
       <div class="schedule-row"><span class="s-time">10:00 AM</span><span class="s-label">Welcome &amp; context setting</span></div>
       <div class="schedule-row"><span class="s-time">10:10 AM</span><span class="s-label"><strong>Meta keynote</strong> — Nayani Nasa</span></div>
@@ -214,8 +230,8 @@
       <div class="schedule-row"><span class="s-time">12:45 PM</span><span class="s-label">Sit-down lunch &amp; networking</span></div>
       <div class="schedule-row"><span class="s-time">2:00 PM</span><span class="s-label">Close &amp; departure</span></div>
     </div>
-
   </div>
+
 </div>
 
 <script>
@@ -260,15 +276,15 @@ function buildCard(d) {
     + '.fl2{font-size:9px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px;}'
     + '.fv{font-size:12px;color:#0A0A0A;font-weight:500;word-break:break-all;}'
     + '.bt{background:#0A0A0A;padding:12px 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;}'
-    + '.vn{font-size:10px;color:rgba(255,255,255,.6);line-height:1.6;}'
-    + '.vn strong{color:rgba(255,255,255,.9);display:block;font-size:11px;}'
+    + '.vn{font-size:9px;color:rgba(255,255,255,.55);line-height:1.6;}'
+    + '.vn strong{color:rgba(255,255,255,.85);display:block;font-size:10px;}'
     + '.pc{text-align:center;}'
-    + '.pl{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-family:monospace;}'
+    + '.pl{font-size:8px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-family:monospace;}'
     + '.pv{font-size:13px;font-weight:700;color:#fff;font-family:monospace;letter-spacing:1px;}'
-    + '.lc{display:flex;align-items:center;justify-content:flex-end;gap:8px;}'
+    + '.lc{display:flex;align-items:center;justify-content:flex-end;gap:7px;}'
     + '.lc img{object-fit:contain;filter:brightness(0) invert(1);}'
-    + '.lc img.gb{height:15px;}'
-    + '.lc img.mt{height:10px;}'
+    + '.gb{height:14px;}'
+    + '.mt{height:10px;}'
     + '.ls{color:rgba(255,255,255,.3);font-size:11px;}'
     + '.wb{text-align:center;padding:8px 20px;font-size:10px;color:#6B7280;border-top:1px solid #E5E7EB;}'
     + '.wb a{color:#3364FA;}'
@@ -286,9 +302,9 @@ function buildCard(d) {
     + '<div class="bt">'
     + '<div class="vn"><strong>Meta Office, Gurgaon</strong>5th Floor, Two Horizon Center,<br>DLF Phase V, Golf Course Road,<br>Gurugram 122002</div>'
     + '<div class="pc"><div class="pl">Pass No.</div><div class="pv">' + d.passId + '</div></div>'
-    + '<div class="lc"><img src="https://gallabox.com/gallabox-logo.png" alt="Gallabox" class="gb"><span class="ls">×</span><img src="https://static.xx.fbcdn.net/rsrc.php/v4/ym/r/__J0RTJO3M_.png" alt="Meta" class="mt"></div>'
+    + '<div class="lc"><img src="https://gallabox.com/gallabox-logo.png" class="gb"><span class="ls">×</span><img src="https://static.xx.fbcdn.net/rsrc.php/v4/ym/r/__J0RTJO3M_.png" class="mt"></div>'
     + '</div>'
-    + '<div class="wb"><a href="https://gallabox.com">gallabox.com</a> &nbsp;·&nbsp; +91 78258 77730 &nbsp;·&nbsp; hello@gallabox.com</div>'
+    + '<div class="wb"><a href="https://gallabox.com">gallabox.com</a> · +91 78258 77730 · hello@gallabox.com</div>'
     + '</div></body></html>';
 }
 
@@ -312,12 +328,12 @@ document.getElementById('submit-btn').addEventListener('click', function() {
 
   var btn = document.getElementById('submit-btn');
   btn.disabled = true;
-  setStatus('Sending your pass…');
+  setStatus('Sending your pass\u2026');
 
   var data = { name: name, desig: desig, company: company, industry: industry, email: email, phone: phone, passId: passId };
   var cardHTML = buildCard(data);
   var emailBody = '<p style="font-family:Helvetica,Arial,sans-serif;font-size:15px;">Hi ' + name + ',</p>'
-    + '<p style="font-family:Helvetica,Arial,sans-serif;font-size:15px;">You\'re confirmed for <strong>AI and the Power of Now</strong> — Gallabox \u00d7 Meta, April 15, 2026 at Meta Office, Gurgaon.</p>'
+    + '<p style="font-family:Helvetica,Arial,sans-serif;font-size:15px;">You\'re confirmed for <strong>AI and the Power of Now</strong> \u2014 Gallabox \u00d7 Meta, April 15, 2026 at Meta Office, Gurgaon.</p>'
     + '<p style="font-family:Helvetica,Arial,sans-serif;font-size:15px;">Your pass ID is <strong>' + passId + '</strong>. Your digital pass is below.</p>'
     + cardHTML
     + '<p style="font-family:Helvetica,Arial,sans-serif;font-size:15px;">See you on April 15!<br><strong>Team Gallabox</strong></p>';
@@ -328,12 +344,12 @@ document.getElementById('submit-btn').addEventListener('click', function() {
     body: JSON.stringify({
       from: 'Vishal Pathak at Gallabox <vishal.pathak@gallabox.com>',
       to: [email],
-      subject: 'Your event pass — AI and the Power of Now \u00b7 ' + passId,
+      subject: 'Your event pass \u2014 AI and the Power of Now \u00b7 ' + passId,
       html: emailBody
     })
   })
   .then(function(res) {
-    if (!res.ok) throw new Error('Email failed');
+    if (!res.ok) throw new Error('failed');
     fetch(SHEETS_URL, {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
