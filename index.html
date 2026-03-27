@@ -9,9 +9,10 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --blue: #3364FA; --blue-light: #EEF2FF; --dark: #0A0A0A; --gray: #6B7280; --border: #E5E7EB; --bg: #F0F4FF; }
   body { font-family: 'DM Sans', sans-serif; background: var(--bg); min-height: 100vh; padding: 24px 12px 60px; color: var(--dark); }
-  .page-header { text-align: center; max-width: 560px; margin: 0 auto 32px; }
-  .logo-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; }
+  .page-header { text-align: left; max-width: 560px; margin: 0 auto 32px; }
+  .logo-row { display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin-bottom: 20px; }
   .logo-row img { height: 30px; object-fit: contain; }
+  .logo-row img:last-child { height: 20px; }
   .logo-sep { font-size: 18px; color: #ccc; }
   .page-header h1 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
   .page-header p { font-size: 14px; color: var(--gray); line-height: 1.6; }
@@ -145,7 +146,7 @@
       <div class="id-card-bottom">
         <div class="id-venue">
           <strong>Meta Office, Gurgaon</strong>
-          April 15, 2026 · 9:30 AM – 2:00 PM
+          5th Floor, Two Horizon Center,<br>DLF Phase V, Golf Course Road,<br>Gurugram 122002
         </div>
         <div class="id-no">
           PASS NO.<br>
@@ -156,6 +157,50 @@
         <a href="https://gallabox.com">gallabox.com</a> &nbsp;·&nbsp; +91 78258 77730 &nbsp;·&nbsp; hello@gallabox.com
       </div>
     </div>
+
+  <div style="background:#fff;border-radius:12px;border:1px solid #E5E7EB;margin-top:16px;overflow:hidden;">
+    <div style="background:#0A0A0A;padding:12px 20px;">
+      <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;">April 15, 2026 · Schedule</div>
+    </div>
+    <div style="padding:4px 0;">
+      <div style="display:flex;padding:10px 20px;border-bottom:1px solid #F3F4F6;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">9:30 AM</span>
+        <span style="font-size:13px;color:#374151;">Registration &amp; welcome networking</span>
+      </div>
+      <div style="display:flex;padding:10px 20px;border-bottom:1px solid #F3F4F6;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">10:00 AM</span>
+        <span style="font-size:13px;color:#374151;">Welcome &amp; context setting</span>
+      </div>
+      <div style="display:flex;padding:10px 20px;border-bottom:1px solid #F3F4F6;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">10:10 AM</span>
+        <span style="font-size:13px;color:#374151;"><strong>Meta keynote</strong> — Nayani Nasa</span>
+      </div>
+      <div style="display:flex;padding:10px 20px;border-bottom:1px solid #F3F4F6;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">10:30 AM</span>
+        <span style="font-size:13px;color:#374151;"><strong>Gallabox live showcase</strong> — Karthik, CEO</span>
+      </div>
+      <div style="display:flex;padding:10px 20px;border-bottom:1px solid #F3F4F6;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">11:05 AM</span>
+        <span style="font-size:13px;color:#374151;">Tea break &amp; networking</span>
+      </div>
+      <div style="display:flex;padding:10px 20px;border-bottom:1px solid #F3F4F6;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">11:25 AM</span>
+        <span style="font-size:13px;color:#374151;">Industry spotlights · 4 businesses, 4 results</span>
+      </div>
+      <div style="display:flex;padding:10px 20px;border-bottom:1px solid #F3F4F6;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">11:45 AM</span>
+        <span style="font-size:13px;color:#374151;">Panel discussion · All industries + Meta</span>
+      </div>
+      <div style="display:flex;padding:10px 20px;border-bottom:1px solid #F3F4F6;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">12:45 PM</span>
+        <span style="font-size:13px;color:#374151;">Sit-down lunch &amp; networking</span>
+      </div>
+      <div style="display:flex;padding:10px 20px;align-items:baseline;gap:12px;">
+        <span style="font-size:12px;font-weight:700;color:#3364FA;min-width:72px;">2:00 PM</span>
+        <span style="font-size:13px;color:#374151;">Close &amp; departure</span>
+      </div>
+    </div>
+  </div>
   </div>
 
 </div>
